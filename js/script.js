@@ -90,15 +90,72 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 2500);
   }
 
-  /* ---------- Contact form (index.html + contact.html) ---------- */
-  var contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      this.reset();
-      showToast('Message sent successfully!');
-    });
-  }
+  /* ---------- Contact form return from hosted form service ---------- */
+  // if (new URLSearchParams(window.location.search).get('submitted') === '1') {
+  //   showToast('Your message was sent. A confirmation email is on its way.');
+  //   window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+  // }
+
+/* ---------- EmailJS Contact Form ---------- */
+
+var contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async function (event) {
+    if (!window.emailjs) {
+      if (contactForm.action) return;
+      event.preventDefault();
+      showToast('Email service is not available. Please try again.');
+      return;
+    }
+
+    event.preventDefault();
+    var submitButton = contactForm.querySelector('button[type="submit"]');
+
+    var templateParams = {
+      name: contactForm.elements['name'].value.trim(),
+      email: contactForm.elements['email'].value.trim(),
+      phone: contactForm.elements['phone'].value.trim(),
+      subject: contactForm.elements['subject'].value.trim(),
+      message: contactForm.elements['message'].value.trim()
+    };
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+
+    try {
+      await emailjs.send(
+        // 'service_qstat08',
+          'service_hljrivq',
+        'template_4tzhezs',
+        templateParams
+      );
+
+      try {
+        await emailjs.send(
+          // 'service_qstat08',
+          'service_hljrivq',
+          'template_ivjhfzh',
+          templateParams
+        );
+
+        showToast('Your message was sent successfully!');
+        contactForm.reset();
+
+      } catch (confirmationError) {
+        showToast('Your message reached Safura Tea, but confirmation email failed.');
+        console.error('Customer confirmation email error:', confirmationError);
+      }
+
+    } catch (companyError) {
+      showToast('Message could not be sent. Please try again.');
+      console.error('Company email error:', companyError);
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit';
+    }
+  });
+}
 
   /* =====================================================================
      CART
@@ -499,3 +556,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 40);
   }
 });
+
+if (window.emailjs) {
+  emailjs.init({
+    publicKey: "H-Up8CoX600uc-CfA"
+  });
+}
