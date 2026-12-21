@@ -79,10 +79,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------- Toast helper (reused for cart + contact form) ---------- */
-  function showToast(message) {
+  function showToast(message, type) {
     var toast = document.getElementById('toast');
     if (!toast) return;
     if (message) toast.textContent = message;
+    toast.classList.toggle('success', type === 'success');
     toast.classList.add('show');
     clearTimeout(showToast._t);
     showToast._t = setTimeout(function () {
@@ -91,10 +92,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------- Contact form return from hosted form service ---------- */
-  // if (new URLSearchParams(window.location.search).get('submitted') === '1') {
-  //   showToast('Your message was sent. A confirmation email is on its way.');
-  //   window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-  // }
+  if (new URLSearchParams(window.location.search).get('submitted') === '1') {
+    showToast('Your message was sent. A confirmation email is on its way.', 'success');
+    window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+  }
 
 /* ---------- EmailJS Contact Form ---------- */
 
@@ -139,11 +140,11 @@ if (contactForm) {
           templateParams
         );
 
-        showToast('Your message was sent successfully!');
+        showToast('Your message was sent successfully!', 'success');
         contactForm.reset();
 
       } catch (confirmationError) {
-        showToast('Your message reached Safura Tea, but confirmation email failed.');
+        showToast('Your message reached Safura Tea, but confirmation email failed.', 'success');
         console.error('Customer confirmation email error:', confirmationError);
       }
 

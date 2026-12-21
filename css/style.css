@@ -1331,6 +1331,9 @@ footer {
 .toast.show {
   transform: translateX(-50%) translateY(0);
 }
+#toast.success {
+  background-color: #198754;
+}
 
 /* ---------- CART DRAWER ---------- */
 .cart-overlay {
