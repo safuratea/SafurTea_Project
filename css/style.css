@@ -224,8 +224,8 @@ button {
 .hero h1 {
   color: var(--cream);
   font-size: clamp(38px, 6vw, 74px);
-  font-weight: 700;
-  line-height: 1.1;
+  font-weight: 500;
+  line-height: 1.75;
   max-width: 900px;
   text-shadow:
     0 4px 18px rgba(0, 0, 0, 0.65),
@@ -307,6 +307,7 @@ button {
   filter: none;
   animation: none;
 }
+
 .home-page .hero-overlay {
   justify-content: flex-end;
   padding: 0 24px clamp(48px, 7vh, 72px);
@@ -317,20 +318,29 @@ button {
 .home-page .hero h1 {
   display: flex;
   flex-direction: column;
+  gap: 8px;
   align-items: center;
   color: #fff9ef;
   font-family: "Poppins", sans-serif;
-  font-size: clamp(27px, 3.4vw, 52px);
-  font-weight: 800;
-  line-height: 1.18;
-  letter-spacing: 1px;
+  font-size: clamp(27px, 4.1vw, 64px);
+  font-weight: 950;
+  line-height: 1.1;
+  letter-spacing: 2px;
   max-width: none;
+  transform: translateY(-8px);
   text-shadow: 0 3px 8px rgba(42, 0, 0, 0.4);
   animation: none;
+
 }
 .home-page .hero h1 span {
   display: block;
   white-space: nowrap;
+}
+.home-page .hero h1 .hero-title-mobile {
+  display: none;
+}
+.home-page .hero h1 span:first-child {
+  word-spacing: 5px;
 }
 .home-page .hero h1 em {
   display: inline-block;
@@ -340,7 +350,7 @@ button {
   font-family: "Caveat", cursive;
   font-size: 1.34em;
   font-weight: 600;
-  line-height: 0.72;
+  line-height: 0.92;
   letter-spacing: 0;
   transform: rotate(-4deg) translateY(6px);
 }
@@ -366,40 +376,89 @@ button {
 }
 @media (max-width: 900px) {
   .home-page .hero {
+    display: flex;
+    flex-direction: column;
     height: auto;
-    min-height: 0;
+    min-height: 100svh;
   }
   .home-page .hero-bg {
     position: relative;
     inset: auto;
+    flex: 0 0 38svh;
+    height: 38svh;
+    overflow: hidden;
+    background: #731216;
+  }
+  .home-page .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 45%;
+    background: linear-gradient(transparent, #731216);
+    pointer-events: none;
   }
   .home-page .hero-bg img {
-    height: auto;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
+  }
+  .home-page .hero h1 {
+    gap: 8px;
+    font-size: clamp(27px, 4.7vw, 72px);
+    transform: none;
+  }
+  .home-page .hero h1 .hero-title-desktop {
+    display: none;
+  }
+  .home-page .hero h1 .hero-title-mobile {
+    display: block;
   }
   .home-page .hero-overlay {
     position: relative;
     inset: auto;
+    transform: none;
+    flex: 1;
+    min-height: 62svh;
     margin-top: 0;
     justify-content: center;
-    padding: 32px 24px 40px;
+    padding: clamp(36px, 6vh, 54px) 24px 32px;
     background: #731216;
+  }
+  .home-page .hero-btns {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-top: 40px;
   }
 }
 @media (max-width: 560px) {
+  .home-page .hero {
+    padding-top: 64px;
+  }
+  .home-page .hero-bg {
+    flex-basis: 38svh;
+    height: 38svh;
+  }
+  .home-page .hero-bg img {
+    transform: translateY(100px) scale(1.8);
+  }
   .home-page .hero-overlay {
-    padding: 28px 20px 36px;
+    min-height: 0;
+    padding: clamp(20px, 3vh, 28px) 20px 20px;
   }
   .home-page .hero h1 {
-    font-size: clamp(23px, 7vw, 31px);
+    font-size: clamp(15px, 9vw, 54px);
     letter-spacing: 0;
   }
-  .home-page .hero h1 span {
-    white-space: normal;
-  }
   .home-page .hero-btns {
-    padding-top: 23px;
+    padding-top: 40px;
+  }
+  .home-page .btn-gold,
+  .home-page .btn-outline {
+    display: block;
+    width: min(72vw, 300px);
+    padding: 13px 30px;
+    font-size: 15px;
+    text-align: center;
   }
 }
 /* ---------- OUR VALUES ---------- */
@@ -1638,7 +1697,7 @@ footer {
 }
 
 /* ---------- HERO IMAGE CROP FIX (avoid partnership-badge/heading overlap) ---------- */
-@media (max-width: 1000px) {
+@media (min-width: 901px) and (max-width: 1000px) {
   .home-page .hero-bg img {
     object-position: 0% center;
   }
