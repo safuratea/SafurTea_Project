@@ -1724,6 +1724,8 @@ footer {
   }
   .navbar .nav-links.open {
     display: flex !important;
+    min-height: 37svh;
+    justify-content: space-evenly;
     animation: navDropFix 0.22s ease both;
   }
   .navbar .nav-links a {
