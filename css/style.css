@@ -474,7 +474,8 @@ button {
   min-height: 470px;
   overflow: hidden;
   padding: 52px 5% 55px;
-  background: #fff2df;
+  /* background: #fff2df; */
+    background: var(--cream-2) url('../assets/images/leaf-pattern.png') repeat;
 }
 .values-content {
   /* border: 2px solid yellow; */
@@ -530,7 +531,7 @@ button {
 .value-card p {
   margin: 9px auto 0;
   max-width: 235px;
-  font-size: 13px;
+  font-size: 18px;
   line-height: 1.35;
 }
 .values-leaf {
@@ -1781,6 +1782,11 @@ footer {
     transform: translateY(-7px) rotate(-45deg);
   }
 }
+
+body p {
+  font-size: 18px !important;
+}
+
 @keyframes navDropFix {
   from {
     opacity: 0;
