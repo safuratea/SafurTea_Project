@@ -1228,6 +1228,10 @@ footer {
   opacity: 1;
   transition: opacity 0.2s ease;
 }
+.footer-col:nth-child(2) a,
+.footer-col:nth-child(3) a {
+  font-size: 18px;
+}
 .footer-col a:hover {
   opacity: 1;
   color: var(--gold-light);
@@ -1785,6 +1789,14 @@ footer {
 
 body p {
   font-size: 18px !important;
+}
+
+body h2 {
+  font-size: 24px !important;
+}
+
+body h3 {
+  font-size: 24px !important;
 }
 
 @keyframes navDropFix {

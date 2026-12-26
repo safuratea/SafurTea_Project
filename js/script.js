@@ -108,6 +108,17 @@ if (contactForm) {
     phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 15);
   });
 
+  function submitWithFormSubmit() {
+    var nextInput = contactForm.querySelector('input[name="_next"]');
+    if (nextInput) {
+      var returnUrl = new URL(window.location.href);
+      returnUrl.searchParams.set('submitted', '1');
+      nextInput.value = returnUrl.toString();
+    }
+
+    HTMLFormElement.prototype.submit.call(contactForm);
+  }
+
   contactForm.addEventListener('submit', async function (event) {
 
     event.preventDefault();
@@ -115,7 +126,7 @@ if (contactForm) {
     var submitButton = contactForm.querySelector('button[type="submit"]');
 
     if (!window.emailjs) {
-      showToast('Email service is unavailable. Please try again.', 'error');
+      submitWithFormSubmit();
       return;
     }
 
@@ -132,36 +143,35 @@ if (contactForm) {
 
     try {
 
-      await emailjs.send(
-        'service_hljrivq',
-        'template_4tzhezs',
-        templateParams
-      );
+      try {
+        await emailjs.send(
+          'service_hljrivq',
+          'template_4tzhezs',
+          templateParams
+        );
+      } catch (emailJsError) {
+        console.error('EmailJS send failed; submitting through FormSubmit:', emailJsError);
+        submitWithFormSubmit();
+        return;
+      }
 
       var successMessage = 'Your message was sent successfully!';
-
       try {
-
         await emailjs.send(
           'service_hljrivq',
           'template_ivjhfzh',
           templateParams
         );
-
       } catch (confirmationError) {
-
         successMessage = 'Your message reached Safura Tea, but confirmation email could not be sent.';
-
         console.error('Confirmation email error:', confirmationError);
       }
 
       showToast(successMessage, 'success');
       contactForm.reset();
 
-    } catch (error) {
-
-      console.error('EmailJS error:', error);
-
+    } catch (sendError) {
+      console.error('Contact form send failed:', sendError);
       showToast('Message could not be sent. Please try again.', 'error');
 
     } finally {

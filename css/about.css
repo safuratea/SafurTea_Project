@@ -491,6 +491,10 @@
   justify-content: center;
 
 }
+.team-name-single-line {
+  font-size: 17px !important;
+  white-space: nowrap;
+}
 /* Middle CEO card — bigger than the sides */
 .ceo-card {
   width: 295px;
