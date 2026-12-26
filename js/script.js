@@ -91,98 +91,61 @@ document.addEventListener('DOMContentLoaded', function () {
     clearTimeout(showToast._t);
     showToast._t = setTimeout(function () {
       toast.classList.remove('show');
-    }, 2500);
+    }, type === 'error' ? 7000 : 2500);
   }
 
-  /* ---------- Contact form return from hosted form service ---------- */
- 
-/* ---------- EmailJS Contact Form ---------- */
+  /* ---------- Contact Form ---------- */
+  var contactForm = document.getElementById('contactForm');
 
-var contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    var phoneInput = contactForm.elements['phone'];
 
-if (contactForm) {
+    phoneInput.addEventListener('input', function () {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 15);
+    });
 
-  var phoneInput = contactForm.elements['phone'];
+    async function sendWithFormSubmit() {
+      var response = await fetch('https://formsubmit.co/ajax/info@safuratea.com', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json'
+        },
+        body: new FormData(contactForm)
+      });
+      var responseText = await response.text();
+      var result;
 
-  phoneInput.addEventListener('input', function () {
-    phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 15);
-  });
+      try {
+        result = JSON.parse(responseText);
+      } catch (parseError) {
+        throw new Error('Email service returned an unexpected response (HTTP ' + response.status + ').');
+      }
 
-  function submitWithFormSubmit() {
-    var nextInput = contactForm.querySelector('input[name="_next"]');
-    if (nextInput) {
-      var returnUrl = new URL(window.location.href);
-      returnUrl.searchParams.set('submitted', '1');
-      nextInput.value = returnUrl.toString();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error(result.message || 'Email service rejected the message (HTTP ' + response.status + ').');
+      }
     }
 
-    HTMLFormElement.prototype.submit.call(contactForm);
+    contactForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      var submitButton = contactForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+
+      try {
+        await sendWithFormSubmit();
+        showToast('Your message was sent successfully!', 'success');
+        contactForm.reset();
+      } catch (sendError) {
+        console.error('Contact form send failed:', sendError);
+        showToast(sendError.message || 'Message could not be sent. Please try again.', 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Submit';
+      }
+    });
   }
-
-  contactForm.addEventListener('submit', async function (event) {
-
-    event.preventDefault();
-
-    var submitButton = contactForm.querySelector('button[type="submit"]');
-
-    if (!window.emailjs) {
-      submitWithFormSubmit();
-      return;
-    }
-
-    var templateParams = {
-      name: contactForm.elements['name'].value.trim(),
-      email: contactForm.elements['email'].value.trim(),
-      phone: contactForm.elements['phone'].value.trim(),
-      subject: contactForm.elements['subject'].value.trim(),
-      message: contactForm.elements['message'].value.trim()
-    };
-
-    submitButton.disabled = true;
-    submitButton.textContent = 'Sending...';
-
-    try {
-
-      try {
-        await emailjs.send(
-          'service_hljrivq',
-          'template_4tzhezs',
-          templateParams
-        );
-      } catch (emailJsError) {
-        console.error('EmailJS send failed; submitting through FormSubmit:', emailJsError);
-        submitWithFormSubmit();
-        return;
-      }
-
-      var successMessage = 'Your message was sent successfully!';
-      try {
-        await emailjs.send(
-          'service_hljrivq',
-          'template_ivjhfzh',
-          templateParams
-        );
-      } catch (confirmationError) {
-        successMessage = 'Your message reached Safura Tea, but confirmation email could not be sent.';
-        console.error('Confirmation email error:', confirmationError);
-      }
-
-      showToast(successMessage, 'success');
-      contactForm.reset();
-
-    } catch (sendError) {
-      console.error('Contact form send failed:', sendError);
-      showToast('Message could not be sent. Please try again.', 'error');
-
-    } finally {
-
-      submitButton.disabled = false;
-      submitButton.textContent = 'Submit';
-
-    }
-
-  });
-}
 
   /* =====================================================================
      CART
@@ -583,9 +546,3 @@ if (contactForm) {
     }, 40);
   }
 });
-
-if (window.emailjs) {
-  emailjs.init({
-    publicKey: "H-Up8CoX600uc-CfA"
-  });
-}
