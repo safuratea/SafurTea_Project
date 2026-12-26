@@ -361,9 +361,11 @@ button {
 }
 .home-page .btn-gold,
 .home-page .btn-outline {
+  width: 150px;
   padding: 10px 25px;
   font-size: 13px;
   letter-spacing: 0;
+  text-align: center;
 }
 .home-page .btn-gold {
   background: #f7bd17;
@@ -450,14 +452,19 @@ button {
     letter-spacing: 0;
   }
   .home-page .hero-btns {
+    align-items: center;
+    justify-content: center;
     padding-top: 40px;
+    transform: translateX(-8px);
   }
   .home-page .btn-gold,
   .home-page .btn-outline {
     display: block;
-    width: min(72vw, 300px);
-    padding: 13px 30px;
-    font-size: 15px;
+    width: 150px;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 11px 4px;
+    font-size: 11px;
     text-align: center;
   }
 }
@@ -804,7 +811,20 @@ section {
     transform 0.25s ease;
 }
 .home-page .about-btn {
+  width: 150px;
+  max-width: 100%;
   font-size: 0;
+}
+@media (max-width: 560px) {
+  .home-page .about-btn {
+    display: flex;
+    width: 150px;
+    max-width: calc(100vw - 40px);
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 4px;
+    padding-left: 4px;
+  }
 }
 .home-page .about-btn::after {
   content: "More...";
@@ -1392,6 +1412,9 @@ footer {
 }
 #toast.success {
   background-color: #198754;
+}
+#toast.error {
+  background-color: #dc3545;
 }
 
 /* ---------- CART DRAWER ---------- */

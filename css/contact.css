@@ -109,7 +109,8 @@
 }
 .contact-page .send-btn,
 .home-page .send-btn {
-  width: auto;
+  width: 150px;
+  max-width: 100%;
   min-width: 89px;
   margin-top: 10px;
   padding: 10px 25px;
@@ -125,7 +126,6 @@
   background: #d99804;
   box-shadow: none;
 }
-
 /* ---------- INFO SIDE ---------- */
 .contact-info-side {
   padding-top: 10px;
@@ -229,6 +229,18 @@
   .home-page .form-row {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+  .contact-page .send-btn,
+  .home-page .send-btn {
+    display: block;
+    width: 150px;
+    min-width: 0;
+    padding-right: 4px;
+    padding-left: 4px;
+    font-size: 11px;
+    margin-top: 10px;
+    margin-right: auto;
+    margin-left: auto;
   }
 }
 .footer-col .social-links {

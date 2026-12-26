@@ -702,11 +702,32 @@
   max-width: 550px;
   margin: 0 auto 30px;
 }
+.about-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.about-cta .btn-gold,
+.about-cta .btn-outline {
+  width: 150px;
+  padding: 10px 25px;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-align: center;
+}
 .about-cta .btn-outline:hover{
   opacity: 0.5;
 }
 
 /* ---------- RESPONSIVE ---------- */
+@media (max-width: 560px) {
+  .about-cta .btn-gold,
+  .about-cta .btn-outline {
+    padding: 11px 4px;
+    font-size: 11px;
+  }
+}
 @media (max-width: 900px) {
   .about-story-grid {
     grid-template-columns: 1fr;

@@ -84,6 +84,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!toast) return;
     if (message) toast.textContent = message;
     toast.classList.toggle('success', type === 'success');
+    toast.classList.toggle('error', type === 'error');
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
     toast.classList.add('show');
     clearTimeout(showToast._t);
     showToast._t = setTimeout(function () {
@@ -92,26 +95,29 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------- Contact form return from hosted form service ---------- */
-  if (new URLSearchParams(window.location.search).get('submitted') === '1') {
-    showToast('Your message was sent. A confirmation email is on its way.', 'success');
-    window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-  }
-
+ 
 /* ---------- EmailJS Contact Form ---------- */
 
 var contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
+
+  var phoneInput = contactForm.elements['phone'];
+
+  phoneInput.addEventListener('input', function () {
+    phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 15);
+  });
+
   contactForm.addEventListener('submit', async function (event) {
-    if (!window.emailjs) {
-      if (contactForm.action) return;
-      event.preventDefault();
-      showToast('Email service is not available. Please try again.');
-      return;
-    }
 
     event.preventDefault();
+
     var submitButton = contactForm.querySelector('button[type="submit"]');
+
+    if (!window.emailjs) {
+      showToast('Email service is unavailable. Please try again.', 'error');
+      return;
+    }
 
     var templateParams = {
       name: contactForm.elements['name'].value.trim(),
@@ -125,36 +131,46 @@ if (contactForm) {
     submitButton.textContent = 'Sending...';
 
     try {
+
       await emailjs.send(
-        // 'service_qstat08',
-          'service_hljrivq',
+        'service_hljrivq',
         'template_4tzhezs',
         templateParams
       );
 
+      var successMessage = 'Your message was sent successfully!';
+
       try {
+
         await emailjs.send(
-          // 'service_qstat08',
           'service_hljrivq',
           'template_ivjhfzh',
           templateParams
         );
 
-        showToast('Your message was sent successfully!', 'success');
-        contactForm.reset();
-
       } catch (confirmationError) {
-        showToast('Your message reached Safura Tea, but confirmation email failed.', 'success');
-        console.error('Customer confirmation email error:', confirmationError);
+
+        successMessage = 'Your message reached Safura Tea, but confirmation email could not be sent.';
+
+        console.error('Confirmation email error:', confirmationError);
       }
 
-    } catch (companyError) {
-      showToast('Message could not be sent. Please try again.');
-      console.error('Company email error:', companyError);
+      showToast(successMessage, 'success');
+      contactForm.reset();
+
+    } catch (error) {
+
+      console.error('EmailJS error:', error);
+
+      showToast('Message could not be sent. Please try again.', 'error');
+
     } finally {
+
       submitButton.disabled = false;
       submitButton.textContent = 'Submit';
+
     }
+
   });
 }
 
